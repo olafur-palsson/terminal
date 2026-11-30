@@ -16,3 +16,5 @@ ralph() {
     cl -p "$prompt" || break
   done
 }
+
+export PATH="$HOME/.opencode/bin:$PATH"

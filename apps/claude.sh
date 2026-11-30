@@ -1,5 +1,6 @@
-alias cl="claude --allowedTools fs.read,fs.write,fs.list --permission-mode acceptEdits"
+alias cl="claude --allowedTools fs.read,fs.write,fs.list --permission-mode auto"
 alias todo="cl 'Do the next item on the TODO.md'"
+alias merge="cl 'Fix merge conflicts'"
 
 ralph() {
   local n=1

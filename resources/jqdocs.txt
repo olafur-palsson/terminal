@@ -1,0 +1,113 @@
+jq '.' file.json                              # pretty-print
+jq -c '.' file.json                           # compact output
+jq -r '.name' file.json                       # raw strings
+jq -S '.' file.json                           # sort object keys
+jq -e '.ok' file.json                         # result controls exit status
+jq '.foo'                                     # property
+jq '.foo.bar'                                 # nested property
+jq '.["foo-bar"]'                             # arbitrary key
+jq '.foo?'                                    # optional access
+jq '.[0]'                                     # first array item
+jq '.[-1]'                                    # last array item
+jq '.[2:5]'                                   # array/string slice
+jq '.[]'                                      # iterate array/object values
+jq '.users[]'                                 # iterate nested array
+jq '.users[].name'                            # project property
+jq '[.users[].name]'                          # collect outputs into array
+jq '{name: .name, id: .id}'                   # construct object
+jq '{name, id}'                               # object shorthand
+jq '[.name, .id]'                             # construct array
+jq '.name, .id'                               # emit multiple results
+jq '.foo // "default"'                        # null/missing fallback
+jq '.foo // empty'                            # omit null/missing
+jq 'empty'                                    # emit nothing
+jq 'length'                                   # length
+jq 'keys'                                     # sorted object keys
+jq 'keys_unsorted'                            # object keys
+jq 'has("foo")'                               # key/index exists
+jq 'type'                                     # value type
+jq 'select(.age > 18)'                        # filter
+jq 'select(.active)'                          # truthy filter
+jq 'select(.x == 1 and .y == 2)'              # boolean and
+jq 'select(.x == 1 or .y == 2)'               # boolean or
+jq 'select(.x != 1)'                          # inequality
+jq 'select(.x | not)'                         # boolean negation
+jq 'map(.name)'                               # transform array
+jq 'map(select(.active))'                     # filter array
+jq 'map_values(. + 1)'                        # transform object values
+jq 'add'                                      # sum/concatenate
+jq 'min'                                      # minimum
+jq 'max'                                      # maximum
+jq 'min_by(.price)'                           # minimum by expression
+jq 'max_by(.price)'                           # maximum by expression
+jq 'sort'                                     # sort values
+jq 'sort_by(.name)'                           # sort by expression
+jq 'reverse'                                  # reverse array
+jq 'unique'                                   # unique sorted values
+jq 'unique_by(.id)'                           # unique by expression
+jq 'group_by(.type)'                          # group by expression
+jq 'flatten'                                  # recursively flatten
+jq 'flatten(1)'                               # flatten one level
+jq 'first'                                    # first result/item
+jq 'last'                                     # last result/item
+jq 'nth(2)'                                   # nth result
+jq 'limit(5; .[])'                            # first N emitted values
+jq 'range(0; 10)'                             # integer range
+jq 'any(.[]; .active)'                        # any match
+jq 'all(.[]; .active)'                        # all match
+jq 'contains({"foo": 1})'                     # structural containment
+jq 'inside({"foo":1,"bar":2})'                # inverse containment
+jq 'startswith("foo")'                        # string prefix
+jq 'endswith("bar")'                          # string suffix
+jq 'split(",")'                               # split string
+jq 'join(",")'                                # join array
+jq 'ascii_downcase'                           # lowercase ASCII
+jq 'ascii_upcase'                             # uppercase ASCII
+jq 'ltrimstr("prefix")'                       # remove prefix
+jq 'rtrimstr("suffix")'                       # remove suffix
+jq 'sub("foo"; "bar")'                        # replace first regex match
+jq 'gsub("foo"; "bar")'                       # replace all regex matches
+jq 'test("^foo"; "i")'                        # regex boolean
+jq 'match("[0-9]+")'                          # regex match metadata
+jq 'capture("(?<id>[0-9]+)")'                 # named regex captures
+jq '"\(.name): \(.age)"'                      # string interpolation
+jq 'tonumber'                                 # string -> number
+jq 'tostring'                                 # value -> string
+jq 'fromjson'                                 # parse JSON string
+jq 'tojson'                                   # encode JSON string
+jq '@json'                                    # JSON encode
+jq '@csv'                                     # CSV encode array
+jq '@tsv'                                     # TSV encode array
+jq '@uri'                                     # URI encode
+jq '@base64'                                  # Base64 encode
+jq '@base64d'                                 # Base64 decode
+jq 'floor'                                    # floor number
+jq 'ceil'                                     # ceil number
+jq 'round'                                    # round number
+jq '.foo = 1'                                 # assign
+jq '.foo |= . + 1'                            # update
+jq '.count += 1'                              # arithmetic update
+jq '.items += [42]'                           # append array
+jq '.obj += {"foo":1}'                        # merge object
+jq 'del(.password)'                           # delete path
+jq 'del(.items[2])'                           # delete array item
+jq 'paths'                                    # all paths
+jq 'paths(scalars)'                           # paths to scalar values
+jq 'getpath(["foo",0,"bar"])'                 # dynamic path lookup
+jq 'setpath(["foo","bar"]; 1)'                # dynamic path assignment
+jq 'delpaths([["foo"],["bar"]])'              # delete dynamic paths
+jq 'to_entries'                               # object -> key/value array
+jq 'from_entries'                             # key/value array -> object
+jq 'with_entries(select(.value != null))'     # transform/filter entries
+jq '..'                                       # recursive descent
+jq '.. | objects'                             # recursively find objects
+jq '.. | .name? // empty'                     # recursively find key
+jq '.foo as $x | $x + $x'                     # bind variable
+jq --arg x "$X" '.foo = $x'                   # shell string argument
+jq --argjson x "$X" '.foo = $x'               # shell JSON argument
+jq 'if .x then .a else .b end'                # conditional
+jq 'try .foo catch "error"'                   # catch errors
+jq -s '.' *.json                              # slurp inputs into array
+jq -n '{foo: 1}'                              # generate without input
+jq -R '.'                                     # raw text input
+jq -Rs '.'                                    # slurp raw text

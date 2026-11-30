@@ -130,6 +130,8 @@ sedpp() {
 	xargs sed -i 's/'$1'/'$2'/g'
 }
 
+alias jqdocs="cat $TERMINAL/resources/jqdocs.txt"
+
 # Use sed with the pipe like this 'ls * | sedpipe "s/replaceThis/withThis/"' or some other s command
 alias sedpipe="xargs sed -i "$1
 
@@ -147,6 +149,20 @@ killregex() {
 alias formatjsonclipboard="clipboard | jq | clipboard"
 alias pp="wl-paste | json_pp"
 alias ppc="wl-paste | json_pp | wl-copy"
+# alias shitson='awk '\''{gsub(/\\r\\n|\\r|\\n/," ");gsub(/\\t/,"\t");while(match($0,/\\./))$0=substr($0,1,RSTART-1)substr($0,RSTART+1)}1'\'' | awk '\''{sub(/^"/,"");sub(/"$/,"")}1'\'''
+shitson() {
+  local in; in=$(cat)
+  # Not valid JSON on its own (e.g. `"{...}", "Key": "{...}"`): wrap it in an object
+  if ! jq empty <<<"$in" 2>/dev/null; then
+    [[ $in =~ ^[[:space:]]*\"\{ ]] && in="\"Request\": $in"   # first value lost its key
+    in="{${in%,}}"
+  fi
+  # Decode strings holding JSON objects/arrays, at any depth; plain strings like "7098" stay strings
+  jq 'def deep: if type == "string" and test("^\\s*[\\[{\"]") then (try (fromjson | deep) catch .)
+               elif type == "object" or type == "array" then map_values(deep) else . end; deep' <<<"$in"
+}
+alias unfuckjson='shitson'
+alias ppfuck="wl-paste | shitson | json_pp"
 
 # Search history of bash
 alias searchhistory="history | grep"
