@@ -11,6 +11,15 @@ bilanaust() {
 	cubusstack "$CUBUS/bilanaust" "CubeShop/BilanaustVendorClientApp" "CubeShop.sln" "$@"
 }
 
+dekk() {
+	cubusstack "$CUBUS/dekkjasalan/" "CubeShop/ClientApp" "CubeShop.sln" "$@"
+}
+
+goa() {
+	cubusstack "$CUBUS/goa/" "CubeShop/ClientApp" "CubeShop.sln" "$@"
+}
+
+
 fjall() {
 	cubusstack "$CUBUS/fjallakofinn" "FjallaClientApp" "CubeShop.sln" "$@"
 }
@@ -31,8 +40,18 @@ hrt() {
   cubusstack "$CUBUS/Hrt" "HrtClientApp" "Hrt.sln" "$@"
 }
 
+main() {
+	cubusstack "$CUBUS/main-shop" "CubeShop/ClientApp" "CubeShop/CubeShop.sln" "$@"
+}
+
+
 michelsen() {
   cubusstack "$CUBUS/michelsen-workshop" "ClientApp" "CubeShop.sln" "$@"
+}
+
+alias nord="nordanfiskur"
+nordanfiskur() {
+  cubusstack "$CUBUS/nordanfiskur" "CubeShop/ClientApp" "CubeShop/CubeShop.sln" "$@"
 }
 
 regalo() {

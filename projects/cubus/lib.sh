@@ -28,7 +28,7 @@ cubelogtoday() {
 }
 
 cubelog() {
-  cat ~/project-log.txt | tail -200
+  cat ~/project-log.txt | tail -300
 }
 
 mrkrab() {
@@ -59,10 +59,16 @@ logquery2() {
 
 }
 
+alias ferd="workstuff"
+workstuff() {
+  nohup flatpak run --socket=wayland org.ferdium.Ferdium --ozone-platform=wayland & echo "Ferdium started"
+}
+
 custart() {
   # nohup slack --enable-features=WebRTCPipeWireCapturer & echo "Slack started"
+  nohup flatpak run --socket=wayland org.ferdium.Ferdium --ozone-platform=wayland & echo "Ferdium started"
   nohup spotify & echo "Spotify started"
-  nohup konsole & echo "Konsole started"
+  # nohup konsole & echo "Konsole started"
   nohup datagrip & echo "Datagrip started"
   nohup birdtray & echo "Thunderbird started"
   # nohup flatpak run --command=/app/bin/chromium org.chromium.Chromium --profile-directory=Default --app-id=pommaclcbfghclhalboakcipcmmndhcj && echo "Google Chat started"
@@ -70,9 +76,17 @@ custart() {
   # nohup flatpak run --branch=stable --arch=x86_64 --command=teams-for-linux --file-forwarding com.github.IsmaelMartinez.teams_for_linux @@u %U @@ & echo "MS Teams started"
 }
 
+unfuckrider() {
+  pgrep -x rider | xargs -r renice -n 19 -p
+}
+
+fuckuprider() {
+  pgrep -x rider | xargs -r renice -n 20 -p
+}
+
 cubusstack() {
-	local root="$1"
-	local webapproot="$2"
+  local root="$1"
+  local webapproot="$2"
   local solutionName="$3"
   local command="${@: 4}"
   echo "Root: $root, $webapproot, Sln: $solutionName, Cmd: $command"
@@ -98,8 +112,11 @@ cubusstack() {
 	    	eval "cubusstack $root $webapproot $solutionName ride"
 	    	eval "cubusstack $root $webapproot $solutionName start"
 	    elif [ "$command" = "ride" ]; then
-	    	cd -
+            cd $root
+            echo "$solutionName"
 	    	nohup rider "$solutionName" & echo "Rider for $root started"
+	    elif [ "$command" = "merge" ]; then
+	    	git fetch main-shop && git merge main-shop/main
 	    else
 	        echo "rm -rf .angular"
             rm -rf .angular
@@ -117,6 +134,12 @@ usebun() {
   json -I -f angular.json -e "this.cli.packageManager='bun'"
 }
 
+teyacc() {
+  echo "4427 8000 0018 0034"
+  echo "12/31 - 999"
+  wl-copy "4427800000180034"
+}
+
 borguncc() {
   echo "4176 6699 9900 0104"
   echo "12/31 - 012"
@@ -127,6 +150,12 @@ verifonecc() {
   echo "4000 0000 0000 1091"
   echo "01/23 - 734"
   wl-copy "4000000000001091"
+}
+
+netgiro() {
+  echo "1111111119"
+  echo "meerko1"
+  wl-copy "meerko1"
 }
 
 straumurcc() {
